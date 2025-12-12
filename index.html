@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Pay Terms of Service</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+
+  <style>
+    body {
+      background: linear-gradient(to right, #0d6efd, #ffffff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-container {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 1000px;
+      display: flex;
+       max-height: 550px;
+    }
+
+    .sidebar {
+      background: #f8f9fa;
+      border-right: 1px solid #e5e5e5;
+      padding: 5px;
+      width: 500px;
+      margin: 5px;
+    }
+
+    .sidebar a {
+      display: block;
+      margin: 12px 0;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .sidebar a.active {
+      color: #0d6efd;
+    }
+
+    .content {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .content h3 {
+      color: #0d6efd;
+    }
+
+    .form-check {
+      margin: 20px 0;
+    }
+
+    .btn-submit {
+      background-color: #0d6efd;
+      color: #fff;
+      padding: 10px 30px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .btn-submit:hover {
+      background-color: #0b5ed7;
+    }
+
+    .download-btn {
+      margin-top: 20px;
+    }
+
+    @media print {
+      #submitBtn {
+        display: none;
+      }
+    }
+
+    #acceptedMsg {
+      display: none;
+      font-weight: bold;
+      color: green;
+    }
+
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;   
+    max-height: none;         
+  }
+
+  .sidebar {
+    width: 100% !important;   
+    margin: 0; 
+    border-right: none; 
+    border-bottom: 1px solid #ddd;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-submit, .btn {
+    width: 100%;   
+    margin-top: 10px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <div class="sidebar">
+      <h5 class="fw-bold mb-4">
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq_S1I-kRo8EmqBe0MSfTSRdtAflozeeDoBQ&s"
+          alt="Google Pay" width="120">
+      </h5>
+      <a href="https://pay.google.com/intl/en_in/about/">1. Introduction</a>
+      <a href="https://pay.google.com/intl/en_in/about/business/">2. General Description </a>
+      <a href="#" class="active">3. Using Google Pay</a>
+      <a href="#">4. Save to Google Pay</a>
+      <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice&ldl=en-GB">5.
+        Privacy</a>
+
+      <button onclick="downloadPDF()" class="btn btn-outline-primary   download-btn" type="button" id="downloadBtn" disabled>
+        Download PDF
+      </button>
+    </div>
+
+    <div id="confirmPage" class="p-4 bg-white shadow rounded">
+     
+      <div class="content">
+        <h3>3. Using Google Pay</h3>
+
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="option" value="1" id="age">
+          <label class="form-check-label fw-bold" for="age">a. Age Restrictions</label>
+          <p class="text-muted">To use Google Pay you must be 16 years of age or older. If you are 16 or older but under
+            18 years of age (or the legal age of your country, if greater), you must have your parent or legal
+            guardian's permission to use Google Pay and to accept the Terms.</p>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="option" value="2" id="basic">
+          <label class="form-check-label fw-bold" for="basic">b. Basic Use Requirements</label>
+          <p class="text-muted">To use Google Pay you will need a Google Account, a device that meets the Service's
+            system and compatibility requirements, which may change from time to time, working internet access, and
+            compatible software. Your ability to use Google Pay, and Google Pay's performance, may be affected by these
+            factors. Such system requirements are your responsibility.</p>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="option" value="3" id="getting">
+          <label class="form-check-label fw-bold" for="getting">c. Getting Started</label>
+          <p class="text-muted">You may set up Google Pay using the Google Pay application on your mobile device...</p>
+        </div>
+     
+        <div class="form-check my-3 no-print">
+          <input class="form-check-input" type="checkbox" id="agreeCheckbox" onclick="enableButtons()">
+          <label class="form-check-label" for="acceptTerms">
+            I hereby accept all the terms and conditions
+          </label>
+        </div>
+        <div class="mt-4 ">
+          <button id="submitBtn" onclick="confirmform()" class="btn-submit disabled " type="button">Submit</button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <p id="acceptedMsg">✅ Submitted successfully  User has accepted the terms and conditions.</p>
+
+</body>
+<script>
+  function confirmform() {
+
+    radios = document.getElementsByName('option');
+    console.log(radios);
+    //check all the boxes are ticked 
+
+    allbox = Array.from(radios).every(radios => radios.checked);
+
+    //agreecheck box
+    if (allbox) {
+      agree = document.getElementById('agreeCheckbox')
+      if (!agree.checked) {
+        alert('Please accept all the terms and conditions.');
+        return;
+      }
+      //confirm submission -error oru confirm message
+
+      userchoice = confirm('Do you want to submit?');
+      if(userchoice){
+         alert('Data submitted successfully! Enjoy seamless payments...');
+
+         //downloadBtn.disabled = true initially (disabled by default).
+
+// Only set disabled = false if user confirms submission. -error und
+        // document.getElementById("acceptedMsg").style.display = "block";
+
+         // Show accepted message -error check
+        document.getElementById("acceptedMsg").style.display = "block";
+
+        document.getElementById("downloadBtn").disabled = false;
+      }
+      else{
+        alert('Submission cancelled...');
+      }
+    }
+    else{
+      alert('select all mandatory feilds')
+    }
+
+
+  }
+
+  // try download
+  function downloadPDF() {
+    const element = document.getElementById("confirmPage");
+    
+    // Hide the Submit button in the PDF
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.style.display = "none";
+
+    html2pdf()
+        .from(element)
+        .save("Terms_Confirmation.pdf")
+        .then(() => {
+            submitBtn.style.display = "block"; // restore button after download
+        });
+        // window.print()
+}
+
+
+
+</script>
+
+</html>
